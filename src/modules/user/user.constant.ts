@@ -1,1 +1,1 @@
-export const USER_SEARCH_FIELDS = ['name', 'email'] as const;
+export const USER_SEARCH_FIELDS = ['email'] as const;

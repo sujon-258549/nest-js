@@ -1,0 +1,14 @@
+import { IsOptional, IsString, IsUUID, MinLength } from 'class-validator';
+
+export class CreateDesignationDto {
+  @IsString()
+  @MinLength(2)
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @IsUUID()
+  institutionId!: string;
+}

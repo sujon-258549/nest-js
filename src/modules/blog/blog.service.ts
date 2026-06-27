@@ -14,13 +14,7 @@ export class BlogService {
   constructor(private readonly prisma: PrismaService) {}
 
   create(dto: CreateBlogDto) {
-    return this.prisma.blog.create({
-      data: {
-        title: dto.title,
-        content: dto.content,
-        authorId: dto.authorId,
-      },
-    });
+    return this.prisma.blog.create({ data: dto });
   }
 
   async findAll(query: QueryDto) {
@@ -31,7 +25,7 @@ export class BlogService {
     const [data, total] = await Promise.all([
       this.prisma.blog.findMany({
         where,
-        include: { author: true },
+        include: { author: true, category: true },
         skip,
         take,
         orderBy,
@@ -39,16 +33,13 @@ export class BlogService {
       this.prisma.blog.count({ where }),
     ]);
 
-    return {
-      data,
-      meta: buildPaginationMeta(total, page, limit),
-    };
+    return { data, meta: buildPaginationMeta(total, page, limit) };
   }
 
   async findOne(id: string) {
     const blog = await this.prisma.blog.findUnique({
       where: { id },
-      include: { author: true },
+      include: { author: true, category: true },
     });
     if (!blog) throw new NotFoundException(`Blog ${id} not found`);
     return blog;

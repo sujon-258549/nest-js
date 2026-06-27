@@ -14,14 +14,7 @@ export class CategoryService {
   constructor(private readonly prisma: PrismaService) {}
 
   create(dto: CreateCategoryDto) {
-    return this.prisma.category.create({
-      data: {
-        name: dto.name,
-        description: dto.description,
-        icon: dto.icon,
-        status: dto.status,
-      },
-    });
+    return this.prisma.category.create({ data: dto });
   }
 
   async findAll(query: QueryDto) {
@@ -34,10 +27,7 @@ export class CategoryService {
       this.prisma.category.count({ where }),
     ]);
 
-    return {
-      data,
-      meta: buildPaginationMeta(total, page, limit),
-    };
+    return { data, meta: buildPaginationMeta(total, page, limit) };
   }
 
   async findOne(id: string) {

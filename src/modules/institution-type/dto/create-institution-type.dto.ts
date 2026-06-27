@@ -1,0 +1,19 @@
+import { IsBoolean, IsOptional, IsString, MinLength } from 'class-validator';
+
+export class CreateInstitutionTypeDto {
+  @IsString()
+  @MinLength(2)
+  name!: string;
+
+  @IsOptional()
+  @IsString()
+  description?: string;
+
+  @IsOptional()
+  @IsString()
+  icon?: string;
+
+  @IsOptional()
+  @IsBoolean()
+  status?: boolean;
+}

@@ -9,7 +9,14 @@ export class CreateBlogDto {
   @MinLength(10)
   content!: string;
 
+  @IsUUID()
+  institutionId!: string;
+
   @IsOptional()
   @IsUUID()
   authorId?: string;
+
+  @IsOptional()
+  @IsUUID()
+  categoryId?: string;
 }

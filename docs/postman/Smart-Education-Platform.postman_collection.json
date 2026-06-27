@@ -1,0 +1,471 @@
+{
+  "info": {
+    "name": "Smart Education Platform",
+    "description": "Multi-tenant SaaS REST API for schools, colleges, and universities. Import this collection into Postman.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_postman_id": "edu-platform-2026"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5001/api", "type": "string" },
+    { "key": "institutionTypeId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "institutionId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "studentRoleId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "teacherRoleId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "adminRoleId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "permissionId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "designationId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "userId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "profileId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "studentId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "facultyId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "blogId", "value": "PASTE_AFTER_CREATE", "type": "string" },
+    { "key": "categoryId", "value": "PASTE_AFTER_CREATE", "type": "string" }
+  ],
+  "item": [
+    {
+      "name": "01. Institution Type",
+      "item": [
+        {
+          "name": "Create Institution Type",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"SCHOOL\",\n  \"description\": \"K-12 schools\",\n  \"icon\": \"🏫\",\n  \"status\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/institution-type", "host": ["{{baseUrl}}"], "path": ["institution-type"] }
+          }
+        },
+        {
+          "name": "List Institution Types",
+          "request": {
+            "method": "GET",
+            "url": {
+              "raw": "{{baseUrl}}/institution-type?page=1&limit=10",
+              "host": ["{{baseUrl}}"],
+              "path": ["institution-type"],
+              "query": [
+                { "key": "page", "value": "1" },
+                { "key": "limit", "value": "10" },
+                { "key": "search", "value": "", "disabled": true },
+                { "key": "sortBy", "value": "createdAt", "disabled": true },
+                { "key": "order", "value": "desc", "disabled": true }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Get Institution Type",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/institution-type/{{institutionTypeId}}", "host": ["{{baseUrl}}"], "path": ["institution-type", "{{institutionTypeId}}"] }
+          }
+        },
+        {
+          "name": "Update Institution Type",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\",\n  \"icon\": \"🏫\"\n}" },
+            "url": { "raw": "{{baseUrl}}/institution-type/{{institutionTypeId}}", "host": ["{{baseUrl}}"], "path": ["institution-type", "{{institutionTypeId}}"] }
+          }
+        },
+        {
+          "name": "Delete Institution Type",
+          "request": {
+            "method": "DELETE",
+            "url": { "raw": "{{baseUrl}}/institution-type/{{institutionTypeId}}", "host": ["{{baseUrl}}"], "path": ["institution-type", "{{institutionTypeId}}"] }
+          }
+        }
+      ]
+    },
+    {
+      "name": "02. Institution",
+      "item": [
+        {
+          "name": "Create Institution",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Dhaka Public School\",\n  \"typeId\": \"{{institutionTypeId}}\",\n  \"slug\": \"dhaka-public-school\",\n  \"email\": \"info@dps.edu.bd\",\n  \"phone\": \"+880123456789\",\n  \"address\": \"Dhanmondi, Dhaka\",\n  \"website\": \"https://dps.edu.bd\",\n  \"status\": true\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/institution", "host": ["{{baseUrl}}"], "path": ["institution"] }
+          }
+        },
+        {
+          "name": "List Institutions",
+          "request": {
+            "method": "GET",
+            "url": { "raw": "{{baseUrl}}/institution?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["institution"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] }
+          }
+        },
+        {
+          "name": "Get Institution",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/institution/{{institutionId}}", "host": ["{{baseUrl}}"], "path": ["institution", "{{institutionId}}"] } }
+        },
+        {
+          "name": "Update Institution",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+880999999999\",\n  \"address\": \"New address\"\n}" },
+            "url": { "raw": "{{baseUrl}}/institution/{{institutionId}}", "host": ["{{baseUrl}}"], "path": ["institution", "{{institutionId}}"] }
+          }
+        },
+        {
+          "name": "Delete Institution",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/institution/{{institutionId}}", "host": ["{{baseUrl}}"], "path": ["institution", "{{institutionId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "03. Role",
+      "item": [
+        {
+          "name": "Create Role (Student)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"STUDENT\",\n  \"userType\": \"STUDENT\",\n  \"description\": \"Student panel access\",\n  \"institutionId\": \"{{institutionId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/role", "host": ["{{baseUrl}}"], "path": ["role"] }
+          }
+        },
+        {
+          "name": "Create Role (Teacher)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"TEACHER\",\n  \"userType\": \"FACULTY\",\n  \"description\": \"Teaching staff\",\n  \"institutionId\": \"{{institutionId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/role", "host": ["{{baseUrl}}"], "path": ["role"] }
+          }
+        },
+        {
+          "name": "Create Role (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"ADMIN\",\n  \"userType\": \"MANAGEMENT\",\n  \"description\": \"Institution admin\",\n  \"institutionId\": \"{{institutionId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/role", "host": ["{{baseUrl}}"], "path": ["role"] }
+          }
+        },
+        {
+          "name": "List Roles",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/role?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["role"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Role",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/role/{{adminRoleId}}", "host": ["{{baseUrl}}"], "path": ["role", "{{adminRoleId}}"] } }
+        },
+        {
+          "name": "Update Role",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\"\n}" },
+            "url": { "raw": "{{baseUrl}}/role/{{adminRoleId}}", "host": ["{{baseUrl}}"], "path": ["role", "{{adminRoleId}}"] }
+          }
+        },
+        {
+          "name": "Assign Permissions to Role",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"permissionIds\": [\n    \"{{permissionId}}\"\n  ]\n}" },
+            "url": { "raw": "{{baseUrl}}/role/{{adminRoleId}}/permissions", "host": ["{{baseUrl}}"], "path": ["role", "{{adminRoleId}}", "permissions"] }
+          }
+        },
+        {
+          "name": "Delete Role",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/role/{{adminRoleId}}", "host": ["{{baseUrl}}"], "path": ["role", "{{adminRoleId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "04. Permission",
+      "item": [
+        {
+          "name": "Create Permission",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"student.create\",\n  \"module\": \"student\",\n  \"action\": \"create\",\n  \"description\": \"Admit new students\"\n}" },
+            "url": { "raw": "{{baseUrl}}/permission", "host": ["{{baseUrl}}"], "path": ["permission"] }
+          }
+        },
+        {
+          "name": "List Permissions",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/permission?page=1&limit=20", "host": ["{{baseUrl}}"], "path": ["permission"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "20" }] } }
+        },
+        {
+          "name": "Get Permission",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/permission/{{permissionId}}", "host": ["{{baseUrl}}"], "path": ["permission", "{{permissionId}}"] } }
+        },
+        {
+          "name": "Update Permission",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\"\n}" },
+            "url": { "raw": "{{baseUrl}}/permission/{{permissionId}}", "host": ["{{baseUrl}}"], "path": ["permission", "{{permissionId}}"] }
+          }
+        },
+        {
+          "name": "Delete Permission",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/permission/{{permissionId}}", "host": ["{{baseUrl}}"], "path": ["permission", "{{permissionId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "05. Designation",
+      "item": [
+        {
+          "name": "Create Designation",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Senior Mathematics Teacher\",\n  \"description\": \"Math dept senior faculty\",\n  \"institutionId\": \"{{institutionId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/designation", "host": ["{{baseUrl}}"], "path": ["designation"] }
+          }
+        },
+        {
+          "name": "List Designations",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/designation?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["designation"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Designation",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/designation/{{designationId}}", "host": ["{{baseUrl}}"], "path": ["designation", "{{designationId}}"] } }
+        },
+        {
+          "name": "Update Designation",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\"\n}" },
+            "url": { "raw": "{{baseUrl}}/designation/{{designationId}}", "host": ["{{baseUrl}}"], "path": ["designation", "{{designationId}}"] }
+          }
+        },
+        {
+          "name": "Delete Designation",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/designation/{{designationId}}", "host": ["{{baseUrl}}"], "path": ["designation", "{{designationId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "06. User (auto-creates Profile)",
+      "item": [
+        {
+          "name": "Create User + Profile",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@school.com\",\n  \"password\": \"secret123\",\n  \"institutionId\": \"{{institutionId}}\",\n  \"roleId\": \"{{adminRoleId}}\",\n  \"isActive\": true,\n  \"isVerified\": false,\n  \"profile\": {\n    \"firstName\": \"Sujon\",\n    \"lastName\": \"Ahmed\",\n    \"middleName\": \"Md.\",\n    \"designationId\": \"{{designationId}}\",\n    \"dateOfBirth\": \"1990-05-15\",\n    \"gender\": \"MALE\",\n    \"bloodGroup\": \"B_POSITIVE\",\n    \"maritalStatus\": \"SINGLE\",\n    \"religion\": \"Islam\",\n    \"nationality\": \"Bangladeshi\",\n    \"phone\": \"+880123456789\",\n    \"address\": \"Road 5, House 7\",\n    \"city\": \"Dhaka\",\n    \"country\": \"Bangladesh\",\n    \"postalCode\": \"1209\"\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/user", "host": ["{{baseUrl}}"], "path": ["user"] }
+          }
+        },
+        {
+          "name": "List Users",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/user?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["user"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get User (with role + profile + student + faculty)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/user/{{userId}}", "host": ["{{baseUrl}}"], "path": ["user", "{{userId}}"] } }
+        },
+        {
+          "name": "Update User",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"isVerified\": true,\n  \"isActive\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/user/{{userId}}", "host": ["{{baseUrl}}"], "path": ["user", "{{userId}}"] }
+          }
+        },
+        {
+          "name": "Delete User",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/user/{{userId}}", "host": ["{{baseUrl}}"], "path": ["user", "{{userId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "07. Profile",
+      "item": [
+        {
+          "name": "Get Profile by id",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/profile/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["profile", "{{profileId}}"] } }
+        },
+        {
+          "name": "Get Profile by userId",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/profile/user/{{userId}}", "host": ["{{baseUrl}}"], "path": ["profile", "user", "{{userId}}"] } }
+        },
+        {
+          "name": "List Profiles",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/profile?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["profile"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Update Profile",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"phone\": \"+880999999999\",\n  \"address\": \"Updated address\",\n  \"designationId\": \"{{designationId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/profile/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["profile", "{{profileId}}"] }
+          }
+        },
+        {
+          "name": "Delete Profile",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/profile/{{profileId}}", "host": ["{{baseUrl}}"], "path": ["profile", "{{profileId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "08. Student (auto-creates User + Profile + Student)",
+      "item": [
+        {
+          "name": "Admit Student (full flow)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"email\": \"karim.student@school.com\",\n    \"password\": \"secret123\",\n    \"institutionId\": \"{{institutionId}}\",\n    \"roleId\": \"{{studentRoleId}}\",\n    \"isActive\": true,\n    \"isVerified\": false\n  },\n  \"profile\": {\n    \"firstName\": \"Karim\",\n    \"lastName\": \"Ahmed\",\n    \"middleName\": \"Md.\",\n    \"dateOfBirth\": \"2010-05-15\",\n    \"gender\": \"MALE\",\n    \"bloodGroup\": \"B_POSITIVE\",\n    \"religion\": \"Islam\",\n    \"nationality\": \"Bangladeshi\",\n    \"phone\": \"+880123456789\",\n    \"address\": \"Road 5, House 7\",\n    \"city\": \"Dhaka\",\n    \"country\": \"Bangladesh\"\n  },\n  \"student\": {\n    \"admissionNumber\": \"ADM-2026-001\",\n    \"rollNumber\": \"10A-15\",\n    \"admissionDate\": \"2026-01-15\",\n    \"classGrade\": \"Class 10\",\n    \"section\": \"A\",\n    \"academicYear\": \"2026-2027\",\n    \"previousSchool\": \"Greenfield School\",\n    \"fatherName\": \"Karim Ahmed Sr.\",\n    \"fatherPhone\": \"+880987654321\",\n    \"fatherOccupation\": \"Engineer\",\n    \"motherName\": \"Salma Ahmed\",\n    \"motherPhone\": \"+880987654322\",\n    \"motherOccupation\": \"Doctor\",\n    \"guardianName\": \"Karim Ahmed Sr.\",\n    \"guardianPhone\": \"+880987654321\",\n    \"guardianRelation\": \"Father\",\n    \"parentEmail\": \"father@email.com\",\n    \"medicalConditions\": \"Asthma\",\n    \"allergies\": \"Peanuts\",\n    \"status\": \"ACTIVE\"\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/student", "host": ["{{baseUrl}}"], "path": ["student"] }
+          }
+        },
+        {
+          "name": "List Students",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/student?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["student"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Student",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/student/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["student", "{{studentId}}"] } }
+        },
+        {
+          "name": "Update Student",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"classGrade\": \"Class 11\",\n  \"section\": \"B\",\n  \"academicYear\": \"2027-2028\",\n  \"status\": \"ACTIVE\"\n}" },
+            "url": { "raw": "{{baseUrl}}/student/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["student", "{{studentId}}"] }
+          }
+        },
+        {
+          "name": "Delete Student",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/student/{{studentId}}", "host": ["{{baseUrl}}"], "path": ["student", "{{studentId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "09. Faculty (auto-creates User + Profile + Faculty)",
+      "item": [
+        {
+          "name": "Hire Faculty (full flow)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"user\": {\n    \"email\": \"teacher@school.com\",\n    \"password\": \"secret123\",\n    \"institutionId\": \"{{institutionId}}\",\n    \"roleId\": \"{{teacherRoleId}}\",\n    \"isActive\": true,\n    \"isVerified\": true\n  },\n  \"profile\": {\n    \"firstName\": \"Rahim\",\n    \"lastName\": \"Khan\",\n    \"designationId\": \"{{designationId}}\",\n    \"dateOfBirth\": \"1985-03-20\",\n    \"gender\": \"MALE\",\n    \"bloodGroup\": \"O_POSITIVE\",\n    \"maritalStatus\": \"MARRIED\",\n    \"religion\": \"Islam\",\n    \"nationality\": \"Bangladeshi\",\n    \"phone\": \"+880123456789\",\n    \"emergencyContact\": \"+880111222333\",\n    \"address\": \"Road 12, House 9\",\n    \"city\": \"Dhaka\",\n    \"country\": \"Bangladesh\"\n  },\n  \"faculty\": {\n    \"facultyId\": \"EMP-2026-007\",\n    \"joiningDate\": \"2026-01-10\",\n    \"facultyType\": \"PERMANENT\",\n    \"department\": \"Mathematics\",\n    \"qualification\": \"M.Sc Mathematics, B.Ed\",\n    \"specialization\": \"Algebra\",\n    \"experienceYears\": 8,\n    \"basicSalary\": 45000,\n    \"bankName\": \"Sonali Bank\",\n    \"bankAccount\": \"0123456789\",\n    \"bankBranch\": \"Dhanmondi\",\n    \"panNumber\": \"ABCDE1234F\",\n    \"status\": \"ACTIVE\"\n  }\n}"
+            },
+            "url": { "raw": "{{baseUrl}}/faculty", "host": ["{{baseUrl}}"], "path": ["faculty"] }
+          }
+        },
+        {
+          "name": "List Faculties",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/faculty?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["faculty"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Faculty",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/faculty/{{facultyId}}", "host": ["{{baseUrl}}"], "path": ["faculty", "{{facultyId}}"] } }
+        },
+        {
+          "name": "Update Faculty",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"department\": \"Physics\",\n  \"basicSalary\": 50000,\n  \"status\": \"ON_LEAVE\"\n}" },
+            "url": { "raw": "{{baseUrl}}/faculty/{{facultyId}}", "host": ["{{baseUrl}}"], "path": ["faculty", "{{facultyId}}"] }
+          }
+        },
+        {
+          "name": "Delete Faculty",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/faculty/{{facultyId}}", "host": ["{{baseUrl}}"], "path": ["faculty", "{{facultyId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "10. Blog",
+      "item": [
+        {
+          "name": "Create Blog",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Annual Sports Day 2026\",\n  \"content\": \"Join us for the annual sports day on January 15, 2026. All students and faculty are encouraged to participate.\",\n  \"institutionId\": \"{{institutionId}}\",\n  \"authorId\": \"{{userId}}\",\n  \"categoryId\": \"{{categoryId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/blog", "host": ["{{baseUrl}}"], "path": ["blog"] }
+          }
+        },
+        {
+          "name": "List Blogs (with author + category)",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/blog?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["blog"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Blog",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/blog/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blog", "{{blogId}}"] } }
+        },
+        {
+          "name": "Update Blog",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"Updated Sports Day\",\n  \"content\": \"Updated content for the sports day announcement.\",\n  \"categoryId\": \"{{categoryId}}\"\n}" },
+            "url": { "raw": "{{baseUrl}}/blog/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blog", "{{blogId}}"] }
+          }
+        },
+        {
+          "name": "Delete Blog",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/blog/{{blogId}}", "host": ["{{baseUrl}}"], "path": ["blog", "{{blogId}}"] } }
+        }
+      ]
+    },
+    {
+      "name": "11. Category",
+      "item": [
+        {
+          "name": "Create Category",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Sports\",\n  \"institutionId\": \"{{institutionId}}\",\n  \"description\": \"Sports related notices\",\n  \"icon\": \"⚽\",\n  \"status\": true\n}" },
+            "url": { "raw": "{{baseUrl}}/category", "host": ["{{baseUrl}}"], "path": ["category"] }
+          }
+        },
+        {
+          "name": "List Categories",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/category?page=1&limit=10", "host": ["{{baseUrl}}"], "path": ["category"], "query": [{ "key": "page", "value": "1" }, { "key": "limit", "value": "10" }] } }
+        },
+        {
+          "name": "Get Category",
+          "request": { "method": "GET", "url": { "raw": "{{baseUrl}}/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["category", "{{categoryId}}"] } }
+        },
+        {
+          "name": "Update Category",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"description\": \"Updated description\",\n  \"icon\": \"🏆\"\n}" },
+            "url": { "raw": "{{baseUrl}}/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["category", "{{categoryId}}"] }
+          }
+        },
+        {
+          "name": "Delete Category",
+          "request": { "method": "DELETE", "url": { "raw": "{{baseUrl}}/category/{{categoryId}}", "host": ["{{baseUrl}}"], "path": ["category", "{{categoryId}}"] } }
+        }
+      ]
+    }
+  ]
+}

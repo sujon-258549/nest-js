@@ -1,4 +1,4 @@
-import { IsOptional, IsString, MinLength } from 'class-validator';
+import { IsOptional, IsString, IsUUID, MinLength } from 'class-validator';
 
 export class UpdateBlogDto {
   @IsOptional()
@@ -10,4 +10,8 @@ export class UpdateBlogDto {
   @IsString()
   @MinLength(10)
   content?: string;
+
+  @IsOptional()
+  @IsUUID()
+  categoryId?: string;
 }

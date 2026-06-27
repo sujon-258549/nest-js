@@ -7,14 +7,18 @@ import {
   Patch,
   Post,
   Query,
+  UseGuards,
 } from '@nestjs/common';
 import { ResponseMessage } from '../../common/decorators/response-message.decorator';
 import { QueryDto } from '../../common/dto/query.dto';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
 import { UserService } from './user.service';
+import { JwtAuthGuard } from '../../common/guards/jwt-auth.guard';
+import { CurrentUser } from '../../common/decorators/current-user.decorator';
 
 @Controller('user')
+@UseGuards(JwtAuthGuard)
 export class UserController {
   constructor(private readonly userService: UserService) {}
 
@@ -26,8 +30,11 @@ export class UserController {
 
   @Get()
   @ResponseMessage('Users retrieved successfully')
-  findAll(@Query() query: QueryDto) {
-    return this.userService.findAll(query);
+  findAll(
+    @Query() query: QueryDto,
+    @CurrentUser() currentUser: { role?: string },
+  ) {
+    return this.userService.findAll(query, currentUser);
   }
 
   @Get(':id')
