@@ -31,7 +31,28 @@ export class AuthService {
     return { access_token, refresh_token };
   }
 
-  async login(dto: LoginDto) {
+  private async logLoginHistory(
+    userId: string,
+    success: boolean,
+    failReason: string | null,
+    meta: { ip?: string; userAgent?: string },
+  ) {
+    try {
+      await this.prisma.loginHistory.create({
+        data: {
+          userId,
+          success,
+          failReason,
+          ipAddress: meta.ip,
+          userAgent: meta.userAgent,
+        },
+      });
+    } catch (error) {
+      console.error('Failed to log login history', error);
+    }
+  }
+
+  async login(dto: LoginDto, meta: { ip?: string; userAgent?: string } = {}) {
     const user = await this.prisma.user.findUnique({
       where: { email: dto.email },
       include: { role: true },
@@ -42,13 +63,22 @@ export class AuthService {
     }
 
     if (!user.isActive) {
+      await this.logLoginHistory(user.id, false, 'account-disabled', meta);
       throw new UnauthorizedException('User account is disabled');
     }
 
     const isPasswordValid = await argon2.verify(user.password, dto.password);
     if (!isPasswordValid) {
+      await this.logLoginHistory(user.id, false, 'wrong-password', meta);
       throw new UnauthorizedException('Invalid credentials');
     }
+
+    await this.logLoginHistory(user.id, true, null, meta);
+
+    await this.prisma.user.update({
+      where: { id: user.id },
+      data: { lastLoginAt: new Date() },
+    });
 
     const payload = {
       sub: user.id,
@@ -95,7 +125,8 @@ export class AuthService {
         institutionId: user.institutionId,
       };
 
-      return this.generateTokens(payload);
+      const access_token = this.jwtService.sign(payload);
+      return { access_token };
     } catch {
       throw new UnauthorizedException('Invalid or expired refresh token');
     }

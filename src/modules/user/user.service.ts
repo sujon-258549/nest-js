@@ -70,6 +70,7 @@ export class UserService {
       this.prisma.user.findMany({
         where,
         include: { role: true, profile: true },
+        omit: { password: true },
         skip,
         take,
         orderBy,
