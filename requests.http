@@ -1,0 +1,143 @@
+### Variables
+@baseUrl = http://localhost:5001/api
+
+###############################
+# BLOG ENDPOINTS
+###############################
+
+### Create a blog WITHOUT author (anonymous)
+POST {{baseUrl}}/blog
+Content-Type: application/json
+
+{
+  "title": "Amar Prothom Blog",
+  "content": "Eta anonymous blog. Kono author chara create kora jacche."
+}
+
+### Create a blog WITH author (paste real user id)
+POST {{baseUrl}}/blog
+Content-Type: application/json
+
+{
+  "title": "Sujon-er Blog",
+  "content": "Eta authenticated blog, author attached.",
+  "authorId": "REPLACE_WITH_USER_ID"
+}
+
+### Get all blogs (GET)
+GET {{baseUrl}}/blog
+
+### Get one blog by id (GET)
+# Replace BLOG_ID with actual id from create response
+GET {{baseUrl}}/blog/BLOG_ID
+
+### Update a blog (PATCH)
+PATCH {{baseUrl}}/blog/BLOG_ID
+Content-Type: application/json
+
+{
+  "title": "Updated Title",
+  "content": "Updated content"
+}
+
+### Delete a blog (DELETE)
+DELETE {{baseUrl}}/blog/BLOG_ID
+
+###############################
+# USER ENDPOINTS
+###############################
+
+### Create a user (POST)
+POST {{baseUrl}}/user
+Content-Type: application/json
+
+{
+  "name": "Sujon",
+  "email": "sujon@test.com",
+  "password": "secret123"
+}
+
+### Get all users (GET)
+GET {{baseUrl}}/user
+
+### Get one user by id (GET)
+GET {{baseUrl}}/user/USER_ID
+
+### Update a user (PATCH)
+PATCH {{baseUrl}}/user/USER_ID
+Content-Type: application/json
+
+{
+  "name": "Updated Name"
+}
+
+### Delete a user (DELETE)
+DELETE {{baseUrl}}/user/USER_ID
+
+###############################
+# CATEGORY ENDPOINTS
+###############################
+
+### Create category - full fields
+POST {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Technology",
+  "description": "Tech related blogs and tutorials",
+  "icon": "💻",
+  "status": true
+}
+
+### Create category - minimal (only name required)
+POST {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Travel"
+}
+
+### Create category - food
+POST {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Food & Recipes",
+  "description": "Bengali, Indian, Continental dishes ar recipes",
+  "icon": "🍔",
+  "status": true
+}
+
+### Create category - inactive (status false)
+POST {{baseUrl}}/category
+Content-Type: application/json
+
+{
+  "name": "Draft Category",
+  "description": "Eta ekhono publish hoyni",
+  "status": false
+}
+
+### Get all categories (with pagination + search + sort)
+GET {{baseUrl}}/category?page=1&limit=10&sortBy=createdAt&order=desc
+
+### Search categories
+GET {{baseUrl}}/category?search=tech
+
+### Get categories created in date range
+GET {{baseUrl}}/category?startDate=2026-06-01&endDate=2026-06-30
+
+### Get one category by id
+GET {{baseUrl}}/category/CATEGORY_ID
+
+### Update a category (PATCH)
+PATCH {{baseUrl}}/category/CATEGORY_ID
+Content-Type: application/json
+
+{
+  "name": "Updated Tech Category",
+  "icon": "🚀"
+}
+
+### Delete a category (DELETE)
+DELETE {{baseUrl}}/category/CATEGORY_ID
